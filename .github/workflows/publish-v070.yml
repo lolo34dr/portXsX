@@ -1,0 +1,25 @@
+name: Publish PortXsX v0.7.0
+on:
+  push:
+    branches: [release/publish-v0.7.0]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49523724965
+          name: PortXsX-Windows-x64
+      - run: sha256sum -c SHA256SUMS.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create v0.7.0 portxsx-win64.zip PortXsX-Setup.exe SHA256SUMS.txt \
+            --target 1adab6dfb14a5561bcadef86a0431c2c8b8a3152 \
+            --title "PortXsX v0.7.0" \
+            --notes "First PortXsX Windows x64 release. Includes a portable ZIP, Windows installer, and SHA-256 checksums. Radeon support is experimental. Xbox Series X mode on the Radeon RX 9060 XT and RX 9070 XT has yet to be validated in gameplay. Based on Vodka under GPL-3.0-or-later."
